@@ -1,10 +1,11 @@
 const request = require('supertest');
+const storage = require('../../src/services/storage');
 const app = require('../../src/app');
 
 describe('Student-Course API integration', () => {
   beforeEach(() => {
-    require('../../src/services/storage').reset();
-    require('../../src/services/storage').seed();
+    storage.reset();
+    storage.seed();
   });
 
   // Tests existants
@@ -52,17 +53,13 @@ describe('Student-Course API integration', () => {
     });
 
     test('PUT /students/:id should update a student', async () => {
-      const res = await request(app)
-        .put('/students/1')
-        .send({ name: 'Alice Updated' });
+      const res = await request(app).put('/students/1').send({ name: 'Alice Updated' });
       expect(res.statusCode).toBe(200);
       expect(res.body.name).toBe('Alice Updated');
     });
 
     test('PUT /students/:id should return 404 for non-existent student', async () => {
-      const res = await request(app)
-        .put('/students/999')
-        .send({ name: 'Test' });
+      const res = await request(app).put('/students/999').send({ name: 'Test' });
       expect(res.statusCode).toBe(404);
     });
 
@@ -77,16 +74,12 @@ describe('Student-Course API integration', () => {
     });
 
     test('POST /students should return 400 if name is missing', async () => {
-      const res = await request(app)
-        .post('/students')
-        .send({ email: 'test@example.com' });
+      const res = await request(app).post('/students').send({ email: 'test@example.com' });
       expect(res.statusCode).toBe(400);
     });
 
     test('POST /students should return 400 if email is missing', async () => {
-      const res = await request(app)
-        .post('/students')
-        .send({ name: 'Test' });
+      const res = await request(app).post('/students').send({ name: 'Test' });
       expect(res.statusCode).toBe(400);
     });
 
@@ -133,31 +126,23 @@ describe('Student-Course API integration', () => {
     });
 
     test('POST /courses should return 400 if title is missing', async () => {
-      const res = await request(app)
-        .post('/courses')
-        .send({ teacher: 'Dr. White' });
+      const res = await request(app).post('/courses').send({ teacher: 'Dr. White' });
       expect(res.statusCode).toBe(400);
     });
 
     test('POST /courses should return 400 if teacher is missing', async () => {
-      const res = await request(app)
-        .post('/courses')
-        .send({ title: 'Chemistry' });
+      const res = await request(app).post('/courses').send({ title: 'Chemistry' });
       expect(res.statusCode).toBe(400);
     });
 
     test('PUT /courses/:id should update a course', async () => {
-      const res = await request(app)
-        .put('/courses/1')
-        .send({ title: 'Advanced Math' });
+      const res = await request(app).put('/courses/1').send({ title: 'Advanced Math' });
       expect(res.statusCode).toBe(200);
       expect(res.body.title).toBe('Advanced Math');
     });
 
     test('PUT /courses/:id should return 404 for non-existent course', async () => {
-      const res = await request(app)
-        .put('/courses/999')
-        .send({ title: 'Test' });
+      const res = await request(app).put('/courses/999').send({ title: 'Test' });
       expect(res.statusCode).toBe(404);
     });
 

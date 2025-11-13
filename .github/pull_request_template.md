@@ -18,9 +18,9 @@
 
 <!-- Liste détaillée des modifications -->
 
-- 
-- 
-- 
+-
+-
+-
 
 ## Tests
 
@@ -36,8 +36,8 @@
 
 <!-- Si applicable, indiquez l'impact sur la couverture de code -->
 
-- Couverture avant : __%
-- Couverture après : __%
+- Couverture avant : \_\_%
+- Couverture après : \_\_%
 
 ## Checklist
 
