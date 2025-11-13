@@ -22,11 +22,6 @@ function create(collection, payload) {
       return { error: 'Email must be unique' };
     }
   }
-  if (collection === 'courses') {
-    if (data.courses.find(c => c.title === payload.title)) {
-      return { error: 'Course title must be unique' };
-    }
-  }
   const id = collection === 'students' ? studentId++ : courseId++;
   const item = { id, ...payload };
   data[collection].push(item);
@@ -39,11 +34,6 @@ function remove(collection, id) {
       return { error: 'Cannot delete student: enrolled in a course' };
     }
   }
-  if (collection === 'courses') {
-    if (data.enrollments.find(e => e.courseId === Number(id))) {
-      return { error: 'Cannot delete course: students are enrolled' };
-    }
-  }
   const idx = data[collection].findIndex((it) => it.id === Number(id));
   if (idx === -1) return false;
   data[collection].splice(idx, 1);
@@ -54,16 +44,13 @@ function enroll(studentId, courseId) {
   // Vérifie que le cours existe
   const course = get('courses', courseId);
   if (!course) return { error: 'Course not found' };
-  // Vérifie que l’étudiant existe
+  // Vérifie que l'étudiant existe
   const student = get('students', studentId);
   if (!student) return { error: 'Student not found' };
-  // Vérifie que l’étudiant n’est pas déjà inscrit
+  // Vérifie que l'étudiant n'est pas déjà inscrit
   if (data.enrollments.find(e => e.studentId === Number(studentId) && e.courseId === Number(courseId))) {
     return { error: 'Student already enrolled in this course' };
   }
-  // Vérifie que le cours n’a pas plus de 3 étudiants
-  const enrolledCount = data.enrollments.filter(e => e.courseId === Number(courseId)).length;
-  if (enrolledCount >= 3) return { error: 'Course is full' };
   data.enrollments.push({ studentId: Number(studentId), courseId: Number(courseId) });
   return { success: true };
 }
@@ -87,6 +74,7 @@ function reset() {
   // utile pour les tests : réinitialiser l'état
   data.students = [];
   data.courses = [];
+  data.enrollments = [];
   studentId = 1;
   courseId = 1;
 }
